@@ -3,8 +3,9 @@
 This repo follows the addyosmani/agent-skills lifecycle on the house ROADMAP. The
 table below is the binding skills contract for every session in this repo: the
 owner skill(s) per stage, and the duplicate-purpose skills that must **not** be
-invoked here. It comes from the project's original sprint plan, a local working
-document that is not committed.
+invoked here. It comes from the sprint plan, `docs/research/SPRINT-PLAN.md`
+(gitignored, local only). The `§2`, `§5` and `D1–D10` references below point into
+that file, not `docs/Product_Scope.md`.
 
 ## Skills workflow (addyosmani lifecycle on the house ROADMAP)
 
@@ -17,4 +18,4 @@ document that is not committed.
 | Review | `code-review-and-quality` → `code-simplification` → `doubt-driven-development` on judge scheme + replay semantics | `ponytail-review` on the same diff |
 | Ship | `git-workflow-and-versioning`, `documentation-and-adrs`, `shipping-and-launch` (no hosted deploy) | — |
 
-`new-repo` runs first (ROADMAP.md, OKF bundle, /protect-repo). `ponytail` stays on for code shape.
+`ponytail` stays on for code shape.
