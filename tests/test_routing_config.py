@@ -48,6 +48,16 @@ def test_threshold_out_of_range_raises_invalid_config_error(routing_yaml):
         )
 
 
+@pytest.mark.parametrize("bad", ["high", [0.5], True])
+def test_non_numeric_values_raise_invalid_config_error(routing_yaml, bad):
+    with pytest.raises(routing_config.InvalidConfigError):
+        routing_config.update_config(routing_yaml, {"judge_sample_rate": bad})
+    with pytest.raises(routing_config.InvalidConfigError):
+        routing_config.update_config(
+            routing_yaml, {"use_cases": {"summarise": {"judge_threshold": bad}}}
+        )
+
+
 def test_use_case_partial_update_preserves_other_use_cases(routing_yaml):
     updated = routing_config.update_config(
         routing_yaml, {"use_cases": {"summarise": {"judge_threshold": 3}}}
