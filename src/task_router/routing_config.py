@@ -42,6 +42,11 @@ def load_config(path: Optional[Path] = None) -> dict:
         return yaml.safe_load(f)
 
 
+def _is_number(value) -> bool:
+    # bool is a subclass of int, so True would otherwise pass as 1
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 def _validate(config: dict) -> None:
     registered_ids = {m.id for m in load_registry().models}
     for tier, model_id in (config.get("tier_map") or {}).items():
@@ -56,13 +61,15 @@ def _validate(config: dict) -> None:
             )
     for use_case, settings in (config.get("use_cases") or {}).items():
         threshold = (settings or {}).get("judge_threshold")
-        if threshold is not None and not (MIN_THRESHOLD <= threshold <= MAX_THRESHOLD):
+        if threshold is not None and not (
+            _is_number(threshold) and MIN_THRESHOLD <= threshold <= MAX_THRESHOLD
+        ):
             raise InvalidConfigError(
                 f"judge_threshold for {use_case!r} must be between "
                 f"{MIN_THRESHOLD} and {MAX_THRESHOLD}, got {threshold}"
             )
     rate = config.get("judge_sample_rate")
-    if rate is not None and not (0.0 <= rate <= 1.0):
+    if rate is not None and not (_is_number(rate) and 0.0 <= rate <= 1.0):
         raise InvalidConfigError(f"judge_sample_rate must be between 0 and 1, got {rate}")
 
 
